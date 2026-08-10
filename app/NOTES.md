@@ -1,52 +1,101 @@
 # FE-05 Accessibility Notes
 
-## Manual Components
+## Project Overview
 
-I built three interactive components from scratch:
+This project is an accessible component playground built with Next.js,
+TypeScript, Tailwind CSS, and shadcn/ui.
 
-- Modal Dialog
+The project focuses on building interactive UI components with
+keyboard accessibility and appropriate ARIA attributes.
+
+## Components Built Manually
+
+I built the following components from scratch:
+
+1. Modal Dialog
+2. Tabs
+3. Disclosure
+
+## Keyboard Accessibility Testing
+
+### Modal Dialog
+
+The Modal Dialog was tested using:
+
+- Tab
+- Shift + Tab
+- Escape
+
+The modal manages focus when it opens and returns focus to the trigger
+button after it closes.
+
+### Tabs
+
+The Tabs component was tested using:
+
+- Arrow Right
+- Arrow Left
+- Home
+- End
+
+The component uses appropriate tablist, tab, and tabpanel roles.
+
+### Disclosure
+
+The Disclosure component was tested using:
+
+- Tab
+- Enter
+- Space
+
+It uses `aria-expanded` and `aria-controls` to communicate its state.
+
+## shadcn/ui Components
+
+After completing the manual components, I initialized shadcn/ui
+and added:
+
+- Dialog
 - Tabs
-- Disclosure
 
-All three components were tested using keyboard-only interaction.
+These generated components were compared with the manually built
+components.
 
-## Modal Dialog
-
-The modal supports keyboard navigation, Escape-to-close behavior,
-focus management, and returning focus to the trigger button.
-
-## Tabs
-
-The tabs support Arrow Right, Arrow Left, Home, and End keyboard
-navigation. They also use appropriate tablist, tab, and tabpanel ARIA roles.
-
-## Disclosure
-
-The disclosure can be opened and closed using the keyboard. It uses
-aria-expanded and aria-controls to communicate its state.
-
-## What shadcn/ui handled that I missed
-
-After comparing my manual components with shadcn/ui components, I noticed
-several important accessibility details.
+## What shadcn/ui Handled That I Missed
 
 ### 1. Focus Management
 
-The generated Dialog component provides more detailed focus management,
-including handling focus when the dialog opens and closes.
+The shadcn/ui Dialog implementation provides more detailed focus
+management when opening and closing the dialog.
 
 ### 2. Keyboard Interaction
 
-shadcn/ui provides established keyboard interaction patterns instead of
-requiring every interaction to be implemented manually.
+The generated components follow established keyboard interaction
+patterns, reducing the amount of accessibility behavior that needs
+to be implemented manually.
 
-### 3. Accessibility Attributes
+### 3. ARIA and Semantic Structure
 
-The generated components include appropriate ARIA attributes and semantic
-structure to improve accessibility for assistive technologies.
+The shadcn/ui components provide appropriate accessibility attributes
+and semantic component structure to improve interaction with
+assistive technologies.
 
-## Conclusion
+## What I Learned
 
-Building the components manually helped me understand accessibility
-patterns. Comparing them with shadcn/ui showed me how component libraries
-can handle detailed keyboard, focus, and accessibility behavior.
+Building the components manually helped me understand how keyboard
+navigation, focus management, ARIA attributes, and semantic HTML
+work together to create accessible interfaces.
+
+Comparing my implementation with shadcn/ui also showed me how a
+component library can provide more complete and reusable accessibility
+patterns.
+
+## Deployment
+
+The project was pushed to GitHub and deployed to Vercel.
+
+GitHub Repository:
+https://github.com/devv-SabaNaz/FE-05
+
+Live Demo:
+https://fe-05-indol.vercel.app/
